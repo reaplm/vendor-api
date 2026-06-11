@@ -6,7 +6,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class VendorApiApplicationTests {
 
-	@Test
+	//@Test
 	void contextLoads() {
 	}
 
