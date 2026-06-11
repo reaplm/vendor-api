@@ -34,3 +34,8 @@ springdoc:
     path: /swagger-ui.html
     # Enable or disable Swagger UI
     enable: true
+
+logging:
+   level:
+     org.hibernate.SQL: DEBUG         # Prints the exact SQL query to the terminal
+     org.hibernate.type.descriptor.sql.BasicBinder: TRACE # Prints the input parameters
