@@ -5,9 +5,9 @@ spring:
     import: classpath:mysql_db.properties
   datasource:
     # url: jdbc:mysql://localhost:port/db
-    url: "${db.url}"
-    username: "${db.username}"
-    password: "${db.password}"
+    url: jdbc:mysql://${MYSQL_HOST}/${MYSQL_DB}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
     driverClassName: com.mysql.cj.jdbc.Driver 
   jpa:
     hibernate:
