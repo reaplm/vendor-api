@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+    vendorsdb-instance: 
+      image: mysql:8.0.32
+      env_file: mysql_db.env
+      container_name: vendorsdb-instance
+      ports:
+         - 3308:3306
+      volumes:
+         - vendor-mysql-data:/var/lib/mysql
+         - ./vendors.sql:/docker-entrypoint-initdb.d/vendors.sql  # Auto-runs on startup
+      healthcheck:
+         test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+         timeout: 20s
+         retries: 5 
+          
+    vendor-api: 
+      image: vendor-api.jar:latest
+      env_file: vendor_api.env
+      container_name: vendor-service
+      build:
+         context: .
+         dockerfile: Dockerfile
+      ports: 
+         - 8080:8080
+      links: 
+         - vendorsdb-instance
+      depends_on: 
+         - vendorsdb-instance
+volumes:
+   vendor-mysql-data:
+      
+      
+      
