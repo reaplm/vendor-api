@@ -34,3 +34,6 @@ build/
 
 ### Private Properties ###
 mysql_db.properties  
+mysql_db.env
+vendor_api.env
+vendors.sql
